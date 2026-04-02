@@ -3,9 +3,6 @@ data/
 datasets/
 *.zip
 
-# Ignore model checkpoints (optional)
-models/*.pth
-
 # Ignore Python cache files
 __pycache__/
-*.pyc
+*.pycgit add
