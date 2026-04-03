@@ -9,8 +9,8 @@ import pandas as pd
 # CONFIG
 # ---------------------------
 DATASET_ID = "lazuardinfl/honeybee-vs-bumblebee"  # Kaggle dataset ID
-RAW_DIR = r"F:\BeeNet\BeeNet\data\datasets"       # folder for raw images & labels
-OUTPUT_DIR = r"F:\BeeNet\BeeNet\data"             # final train/val/test folder
+RAW_DIR = r"./data/datasets"       # folder for raw images & labels
+OUTPUT_DIR = r"./data"             # final train/val/test folder
 SPLIT = (0.7, 0.15, 0.15)                         # train/val/test split
 LABEL_MAP = {1.0: "honeybee", 0.0: "bumblebee"}   # numeric to class name
 
@@ -27,14 +27,33 @@ def download_kaggle_dataset():
     subprocess.run(f"kaggle datasets download -d {DATASET_ID} -p {RAW_DIR} --force", shell=True, check=True)
 
 def unzip_dataset():
-    """Unzip all zip files in RAW_DIR"""
+    """Unzip all zip files in RAW_DIR and avoid nested folders"""
     for file in os.listdir(RAW_DIR):
         if file.endswith(".zip"):
             print(f"Unzipping {file}...")
             zip_path = os.path.join(RAW_DIR, file)
+
             with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-                zip_ref.extractall(RAW_DIR)
-            os.remove(zip_path)  # remove zip after extraction
+                for member in zip_ref.namelist():
+                    # Remove top-level folder (e.g., "datasets/")
+                    parts = member.split("/", 1)
+                    if len(parts) > 1:
+                        member_path = parts[1]
+                    else:
+                        member_path = parts[0]
+
+                    if member_path:  # avoid empty names
+                        target_path = os.path.join(RAW_DIR, member_path)
+
+                        # Create folders if needed
+                        if member.endswith("/"):
+                            os.makedirs(target_path, exist_ok=True)
+                        else:
+                            os.makedirs(os.path.dirname(target_path), exist_ok=True)
+                            with zip_ref.open(member) as source, open(target_path, "wb") as target:
+                                shutil.copyfileobj(source, target)
+
+            os.remove(zip_path)
 
 def organize_dataset():
     """Create train/val/test folders and copy images based on labels.csv"""
