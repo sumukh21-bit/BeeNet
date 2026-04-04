@@ -98,7 +98,7 @@ def organize_dataset():
             else:
                 missing += 1
     if missing:
-        print(f"⚠️ Warning: {missing} images were missing and skipped.")
+        print(f" Warning: {missing} images were missing and skipped.")
 
 # ---------------------------
 # MAIN
@@ -107,7 +107,7 @@ def main():
     download_kaggle_dataset()
     unzip_dataset()
     organize_dataset()
-    print("✅ Dataset is ready in the 'data' folder!")
+    print("Dataset is ready in the 'data' folder!")
 
 if __name__ == "__main__":
     main()

@@ -9,8 +9,8 @@ import os
 # CONFIG (replace config.py if needed)
 # -------------------------
 LR = 0.001
-EPOCHS = 10
-MODEL_PATH = r"F:\BeeNet\BeeNet\models\resnet_model.pth"
+EPOCHS = 1
+MODEL_PATH = r"./models/resnet_model.ppth"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # -------------------------
@@ -73,4 +73,4 @@ for epoch in range(EPOCHS):
 # -------------------------
 os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
 torch.save(model.state_dict(), MODEL_PATH)
-print(f"✅ Model saved to {MODEL_PATH}")
+print(f" Model saved to {MODEL_PATH}")
