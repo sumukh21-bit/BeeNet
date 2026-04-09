@@ -17,9 +17,9 @@ def get_dataloaders():
         transforms.Normalize([0.485, 0.456, 0.406],
                              [0.229, 0.224, 0.225])
     ])
-    train = datasets.ImageFolder(r'C:\BeeNet\data\train', transform=transform_train)
-    val   = datasets.ImageFolder(r'C:\BeeNet\data\val',   transform=transform_test)
-    test  = datasets.ImageFolder(r'C:\BeeNet\data\test',  transform=transform_test)
+    train = datasets.ImageFolder(r'./data/processed/train', transform=transform_train)
+    val   = datasets.ImageFolder(r'./data/processed/val',   transform=transform_test)
+    test  = datasets.ImageFolder(r'./data/processed/test',  transform=transform_test)
 
     train_loader = DataLoader(train, batch_size=32, shuffle=True)
     val_loader   = DataLoader(val, batch_size=32)

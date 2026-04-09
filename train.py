@@ -8,8 +8,8 @@ import os
 # -------------------------
 # CONFIG (replace config.py if needed)
 # -------------------------
-LR = 0.001
-EPOCHS = 1
+LR = 0.0001 # Standard for fine-tuning pre-trained models
+EPOCHS = 5
 MODEL_PATH = r"./models/resnet_model.ppth"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

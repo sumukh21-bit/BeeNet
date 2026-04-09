@@ -10,7 +10,7 @@ import pandas as pd
 # ---------------------------
 DATASET_ID = "lazuardinfl/honeybee-vs-bumblebee"  # Kaggle dataset ID
 RAW_DIR = r"./data/datasets"       # folder for raw images & labels
-OUTPUT_DIR = r"./data"             # final train/val/test folder
+OUTPUT_DIR = r"./data/processed"         # final train/val/test folder
 SPLIT = (0.7, 0.15, 0.15)                         # train/val/test split
 LABEL_MAP = {1.0: "honeybee", 0.0: "bumblebee"}   # numeric to class name
 
