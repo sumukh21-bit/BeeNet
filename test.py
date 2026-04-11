@@ -8,7 +8,7 @@ import numpy as np
 # -------------------------
 # CONFIG
 # -------------------------
-MODEL_PATH = r"./models/resnet_model.ppth"
+MODEL_PATH = r"./models/best_model.pth"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # -------------------------
