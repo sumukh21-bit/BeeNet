@@ -15,7 +15,7 @@ def corsify(response):
     response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
     return response
 
-MODEL_PATH = r"./models/resnet_model.pth"
+MODEL_PATH = r"./models/resnet_model.ppth"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 weights = ResNet18_Weights.DEFAULT

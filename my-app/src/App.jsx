@@ -63,7 +63,7 @@ function App() {
         <div className="text-white text-2xl mt-4">
         It's a <span className={result.label === "honeybee" ? "text-yellow-300 font-bold" : "text-yellow-600 font-bold"}>
           {result.label}
-        </span> — {result.confidence}% confident!
+        </span>  {result.confidence}% confident!
       </div>
       )}
       </section>
